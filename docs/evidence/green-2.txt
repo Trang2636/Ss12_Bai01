@@ -1,0 +1,92 @@
+﻿
+> test
+> node --test
+
+TAP version 13
+# Subtest: đặt được một lịch hợp lệ
+ok 1 - đặt được một lịch hợp lệ
+  ---
+  duration_ms: 232.2698
+  type: 'test'
+  ...
+# Subtest: giờ kết thúc không sau giờ bắt đầu thì bị từ chối
+ok 2 - giờ kết thúc không sau giờ bắt đầu thì bị từ chối
+  ---
+  duration_ms: 7.3329
+  type: 'test'
+  ...
+# Subtest: đặt chồng giờ cùng phòng bị từ chối
+ok 3 - đặt chồng giờ cùng phòng bị từ chối
+  ---
+  duration_ms: 18.4125
+  type: 'test'
+  ...
+# Subtest: hai lịch liền kề đều được nhận
+ok 4 - hai lịch liền kề đều được nhận
+  ---
+  duration_ms: 26.0137
+  type: 'test'
+  ...
+# Subtest: chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì
+ok 5 - chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì
+  ---
+  duration_ms: 22.7365
+  type: 'test'
+  ...
+# Subtest: đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày
+ok 6 - đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày
+  ---
+  duration_ms: 14.4209
+  type: 'test'
+  ...
+# Subtest: hủy lịch chỉ đổi trạng thái, không xóa dòng
+ok 7 - hủy lịch chỉ đổi trạng thái, không xóa dòng
+  ---
+  duration_ms: 29.0128
+  type: 'test'
+  ...
+# Subtest: hủy lịch không tồn tại trả 404
+ok 8 - hủy lịch không tồn tại trả 404
+  ---
+  duration_ms: 3.8357
+  type: 'test'
+  ...
+# Subtest: từ chối hủy lịch đã hủy (single) với mã 409
+ok 9 - từ chối hủy lịch đã hủy (single) với mã 409
+  ---
+  duration_ms: 268.7349
+  type: 'test'
+  ...
+# Subtest: từ chối hủy chuỗi (following) khi lịch gốc đã hủy với mã 409
+ok 10 - từ chối hủy chuỗi (following) khi lịch gốc đã hủy với mã 409
+  ---
+  duration_ms: 41.0467
+  type: 'test'
+  ...
+# Subtest: từ chối hủy lịch trong quá khứ (đã bắt đầu) với mã 409 và giữ nguyên trạng thái booked
+ok 11 - từ chối hủy lịch trong quá khứ (đã bắt đầu) với mã 409 và giữ nguyên trạng thái booked
+  ---
+  duration_ms: 21.1771
+  type: 'test'
+  ...
+# Subtest: từ chối hủy lịch bắt đầu đúng thời điểm hiện tại với mã 409
+ok 12 - từ chối hủy lịch bắt đầu đúng thời điểm hiện tại với mã 409
+  ---
+  duration_ms: 20.0693
+  type: 'test'
+  ...
+# Subtest: từ chối hủy chuỗi (following) khi buổi gốc đã bắt đầu với mã 409 và không đổi các buổi sau
+ok 13 - từ chối hủy chuỗi (following) khi buổi gốc đã bắt đầu với mã 409 và không đổi các buổi sau
+  ---
+  duration_ms: 22.3454
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 534.9741
