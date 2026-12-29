@@ -48,6 +48,7 @@ export default function MyBookingsView() {
       setConfirmTarget(null);
     } catch (err) {
       setError(err.message);
+      setConfirmTarget(null);
     } finally {
       setCancelling(false);
     }
@@ -57,7 +58,11 @@ export default function MyBookingsView() {
     <section className="page-section">
       <h1 className="page-title">Lịch của tôi</h1>
 
-      {error && <p className="feedback error">{error}</p>}
+      {error && (
+        <p className="feedback error" role="alert">
+          {error}
+        </p>
+      )}
 
       {loading ? (
         <p className="muted-text">Đang tải lịch đặt...</p>
