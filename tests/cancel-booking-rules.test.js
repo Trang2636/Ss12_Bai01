@@ -111,3 +111,44 @@ test('từ chối hủy chuỗi (following) khi buổi gốc đã bắt đầu v
     ['booked', 'booked', 'booked'],
   );
 });
+
+test('cho phép hủy lịch còn 1 phút nữa mới bắt đầu và mở lại khung giờ để đặt mới', async () => {
+  const createRes = await app.book({
+    roomId: 3,
+    date: '2026-12-29',
+    startTime: '10:01',
+    endTime: '11:00',
+    title: 'Họp sắp bắt đầu',
+  });
+  assert.equal(createRes.status, 201);
+
+  const target = (await app.listBookings()).find((item) => item.title === 'Họp sắp bắt đầu');
+  const cancelRes = await app.api(`/api/bookings/${target.id}/cancel`, 'PATCH', {scope: 'single'});
+  assert.equal(cancelRes.status, 200);
+  assert.deepEqual(cancelRes.body.cancelledIds, [target.id]);
+
+  const saved = (await app.listBookings()).find((item) => item.id === target.id);
+  assert.equal(saved.status, 'cancelled');
+
+  const rebookRes = await app.book({
+    roomId: 3,
+    date: '2026-12-29',
+    startTime: '10:01',
+    endTime: '11:00',
+    title: 'Đặt lại khung giờ đã mở',
+  });
+  assert.equal(rebookRes.status, 201);
+});
+
+test('dữ liệu lịch seed từ bản 0.1 vẫn còn và bị từ chối hủy vì đã qua giờ bắt đầu', async () => {
+  const seedBooking = (await app.listBookings()).find((item) => item.title === 'Họp nhóm tuần');
+  assert.ok(seedBooking, 'Phải còn dữ liệu seed Họp nhóm tuần từ bản 0.1');
+  assert.equal(seedBooking.status, 'booked');
+
+  const cancelRes = await app.api(`/api/bookings/${seedBooking.id}/cancel`, 'PATCH', {scope: 'single'});
+  assert.equal(cancelRes.status, 409);
+  assert.match(cancelRes.body.error || '', /đã bắt đầu/i);
+
+  const after = (await app.listBookings()).find((item) => item.id === seedBooking.id);
+  assert.equal(after.status, 'booked');
+});
