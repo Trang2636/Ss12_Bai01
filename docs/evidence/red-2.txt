@@ -1,0 +1,143 @@
+﻿
+> test
+> node --test
+
+TAP version 13
+# Subtest: đặt được một lịch hợp lệ
+ok 1 - đặt được một lịch hợp lệ
+  ---
+  duration_ms: 233.6406
+  type: 'test'
+  ...
+# Subtest: giờ kết thúc không sau giờ bắt đầu thì bị từ chối
+ok 2 - giờ kết thúc không sau giờ bắt đầu thì bị từ chối
+  ---
+  duration_ms: 5.9898
+  type: 'test'
+  ...
+# Subtest: đặt chồng giờ cùng phòng bị từ chối
+ok 3 - đặt chồng giờ cùng phòng bị từ chối
+  ---
+  duration_ms: 20.4
+  type: 'test'
+  ...
+# Subtest: hai lịch liền kề đều được nhận
+ok 4 - hai lịch liền kề đều được nhận
+  ---
+  duration_ms: 27.9772
+  type: 'test'
+  ...
+# Subtest: chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì
+ok 5 - chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì
+  ---
+  duration_ms: 25.3403
+  type: 'test'
+  ...
+# Subtest: đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày
+ok 6 - đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày
+  ---
+  duration_ms: 14.2368
+  type: 'test'
+  ...
+# Subtest: hủy lịch chỉ đổi trạng thái, không xóa dòng
+ok 7 - hủy lịch chỉ đổi trạng thái, không xóa dòng
+  ---
+  duration_ms: 27.9284
+  type: 'test'
+  ...
+# Subtest: hủy lịch không tồn tại trả 404
+ok 8 - hủy lịch không tồn tại trả 404
+  ---
+  duration_ms: 2.9791
+  type: 'test'
+  ...
+# Subtest: từ chối hủy lịch đã hủy (single) với mã 409
+ok 9 - từ chối hủy lịch đã hủy (single) với mã 409
+  ---
+  duration_ms: 245.899
+  type: 'test'
+  ...
+# Subtest: từ chối hủy chuỗi (following) khi lịch gốc đã hủy với mã 409
+ok 10 - từ chối hủy chuỗi (following) khi lịch gốc đã hủy với mã 409
+  ---
+  duration_ms: 42.6926
+  type: 'test'
+  ...
+# Subtest: từ chối hủy lịch trong quá khứ (đã bắt đầu) với mã 409 và giữ nguyên trạng thái booked
+not ok 11 - từ chối hủy lịch trong quá khứ (đã bắt đầu) với mã 409 và giữ nguyên trạng thái booked
+  ---
+  duration_ms: 33.2407
+  type: 'test'
+  location: 'E:\\Download\\homework-session-11-bank (1)\\Ss12_Bai01\\tests\\cancel-booking-rules.test.js:53:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    200 !== 409
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 409
+  actual: 200
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/Download/homework-session-11-bank%20(1)/Ss12_Bai01/tests/cancel-booking-rules.test.js:64:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: từ chối hủy lịch bắt đầu đúng thời điểm hiện tại với mã 409
+not ok 12 - từ chối hủy lịch bắt đầu đúng thời điểm hiện tại với mã 409
+  ---
+  duration_ms: 28.0043
+  type: 'test'
+  location: 'E:\\Download\\homework-session-11-bank (1)\\Ss12_Bai01\\tests\\cancel-booking-rules.test.js:71:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    200 !== 409
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 409
+  actual: 200
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/Download/homework-session-11-bank%20(1)/Ss12_Bai01/tests/cancel-booking-rules.test.js:82:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: từ chối hủy chuỗi (following) khi buổi gốc đã bắt đầu với mã 409 và không đổi các buổi sau
+not ok 13 - từ chối hủy chuỗi (following) khi buổi gốc đã bắt đầu với mã 409 và không đổi các buổi sau
+  ---
+  duration_ms: 20.8488
+  type: 'test'
+  location: 'E:\\Download\\homework-session-11-bank (1)\\Ss12_Bai01\\tests\\cancel-booking-rules.test.js:89:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    200 !== 409
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 409
+  actual: 200
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/Download/homework-session-11-bank%20(1)/Ss12_Bai01/tests/cancel-booking-rules.test.js:105:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 10
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 528.9238
